@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producer Portal | BlockBites</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <img src="assets/logo.jpeg" alt="">
+                </div>
+                <span>Block<span class="gold-text">Bites</span></span>
+            </a>
+
+            <span class="brand-tagline">
+                Halal Supply Chain Tracking dApp
+            </span>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#portals" class="active">Portals</a>
+
+                <button type="button"
+                        id="connect-wallet"
+                        class="btn btn-primary">
+                    Connect Wallet
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container dashboard">
+
+        <!-- Page Heading -->
+        <div class="dashboard-heading">
+
+            <p class="eyebrow">01 / Production</p>
+
+            <h1>Producer Portal</h1>
+
+            <p>
+                Register snack batches and transfer certified
+                batches to distributors.
+            </p>
+
+        </div>
+
+        <!-- Wallet Information -->
+        <div class="wallet-panel">
+
+            <div>
+                <h3>Wallet Status</h3>
+                <p id="wallet-address">Not connected</p>
+            </div>
+
+            <span id="wallet-status" class="status-label">
+                Disconnected
+            </span>
+
+        </div>
+
+        <!-- Producer Forms -->
+        <div class="dashboard-grid">
+
+            <!-- Create Batch -->
+            <section class="dashboard-card">
+
+                <h2>Create Batch</h2>
+
+                <p class="card-description">
+                    Register a new snack batch.
+                </p>
+
+                <form id="create-batch-form">
+
+                    <div class="form-group">
+                        <label for="batch-id">Batch ID</label>
+                        <input type="text"
+                               id="batch-id"
+                               placeholder="e.g. BB_2026_001"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-name">Product Name</label>
+                        <input type="text"
+                               id="product-name"
+                               placeholder="e.g. Halal Spiced Potato Chips"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batch-details">Batch Details</label>
+                        <textarea id="batch-details"
+                                  rows="4"
+                                  placeholder="Enter production details"
+                                  required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number"
+                               id="quantity"
+                               min="1"
+                               step="1"
+                               placeholder="e.g. 1000"
+                               required>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary full-width">
+                        Create Batch
+                    </button>
+
+                    <p id="create-message"
+                       class="transaction-message"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Transfer Batch -->
+            <section class="dashboard-card">
+
+                <h2>Transfer to Distributor</h2>
+
+                <p class="card-description">
+                    Transfer custody of a certified batch.
+                </p>
+
+                <form id="transfer-batch-form">
+
+                    <div class="form-group">
+                        <label for="transfer-batch-id">Batch ID</label>
+                        <input type="text"
+                               id="transfer-batch-id"
+                               placeholder="Enter batch ID"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="distributor-address">
+                            Distributor Wallet Address
+                        </label>
+
+                        <input type="text"
+                               id="distributor-address"
+                               placeholder="0x..."
+                               required>
+                    </div>
+
+                    <p class="form-note">
+                        Only certified batches can be transferred.
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-primary full-width">
+                        Transfer Batch
+                    </button>
+
+                    <p id="transfer-message"
+                       class="transaction-message"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- Registered Batches -->
+        <section class="dashboard-card batch-section">
+
+            <div class="card-heading">
+
+                <h2>My Batches</h2>
+
+                <button type="button"
+                        id="refresh-batches"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="batch-table">
+
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Halal Status</th>
+                            <th>Supply Chain Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batch-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Connect your wallet to view your batches.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

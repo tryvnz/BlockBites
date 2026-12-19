@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distributor Portal | BlockBites</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <img src="assets/logo.jpeg" alt="">
+                </div>
+                <span>Block<span class="gold-text">Bites</span></span>
+            </a>
+
+            <span class="brand-tagline">
+                Halal Supply Chain Tracking dApp
+            </span>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#portals" class="active">Portals</a>
+                <button type="button" id="connect-wallet"
+                        class="btn btn-primary">
+                    Connect Wallet
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container dashboard">
+
+        <div class="dashboard-heading">
+            <p class="eyebrow">03 / Distribution</p>
+            <h1>Distributor Portal</h1>
+            <p>Manage batch transportation and transfer custody to retailers.</p>
+        </div>
+
+        <!-- Wallet Information -->
+        <div class="wallet-panel">
+            <div>
+                <h3>Wallet Status</h3>
+                <p id="wallet-address">Not connected</p>
+            </div>
+
+            <span id="wallet-status" class="status-label">
+                Disconnected
+            </span>
+        </div>
+
+        <div class="dashboard-grid">
+
+            <!-- Update Status -->
+            <section class="dashboard-card">
+
+                <h2>Update Transportation Status</h2>
+
+                <p class="card-description">
+                    Mark a received batch as In Transit.
+                </p>
+
+                <form id="transit-form">
+
+                    <div class="form-group">
+                        <label for="batch-id">Batch ID</label>
+                        <input type="text" id="batch-id"
+                               placeholder="Enter batch ID" required>
+                    </div>
+
+                    <p class="form-note">
+                        The batch must be under your custody.
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-primary full-width">
+                        Mark as In Transit
+                    </button>
+
+                    <p id="transit-message"
+                       class="transaction-message" role="status"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Transfer to Retailer -->
+            <section class="dashboard-card">
+
+                <h2>Transfer to Retailer</h2>
+
+                <p class="card-description">
+                    Transfer batch custody to a retailer.
+                </p>
+
+                <form id="transfer-batch-form">
+
+                    <div class="form-group">
+                        <label for="transfer-batch-id">Batch ID</label>
+                        <input type="text" id="transfer-batch-id"
+                               placeholder="Enter batch ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="retailer-address">
+                            Retailer Wallet Address
+                        </label>
+                        <input type="text" id="retailer-address"
+                               placeholder="0x..." required>
+                    </div>
+
+                    <p class="form-note">
+                        The batch must be marked as In Transit before transfer.
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-primary full-width">
+                        Transfer Batch
+                    </button>
+
+                    <p id="transfer-message"
+                       class="transaction-message" role="status"></p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+        <!-- Received Batches -->
+        <section class="dashboard-card batch-section">
+
+            <div class="card-heading">
+                <h2>My Batches</h2>
+                <button type="button" id="refresh-batches"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Halal Status</th>
+                            <th>Supply Chain Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batch-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Connect your wallet to view your batches.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

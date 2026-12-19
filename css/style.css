@@ -1,0 +1,781 @@
+
+/* -----------------------------
+   1. Global Styles
+   ----------------------------- */
+
+:root {
+    --primary: #164b37;
+    --primary-dark: #103b2b;
+    --gold: #d4a94f;
+    --background: #f8f9f4;
+    --white: #ffffff;
+    --text: #25332c;
+    --muted: #65736a;
+    --border: #dfe5dd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.gold-text {
+    color: var(--gold);
+}
+
+
+/* -----------------------------
+   2. Navigation Bar
+   ----------------------------- */
+
+.navbar {
+    background: var(--white);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+/* Crop the symbol from the original logo */
+
+.brand-symbol {
+    position: relative;
+    width: 44px;
+    height: 50px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.brand-symbol img {
+    position: absolute;
+    width: 124px;
+    height: 124px;
+    left: -40px;
+    top: -30px;
+}
+
+.brand-tagline {
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-left: auto;
+}
+
+nav a {
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+nav a.active {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+}
+
+nav a.nav-verify {
+    background: var(--primary);
+    color: var(--white);
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+nav a.nav-verify:hover {
+    background: var(--primary-dark);
+}
+
+
+/* -----------------------------
+   3. Hero Section
+   ----------------------------- */
+
+.hero {
+    padding: 55px 0;
+    background: linear-gradient(
+        120deg,
+        #e7efe7,
+        #f8f9f4,
+        #f4edda
+    );
+}
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #896a2e;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.2;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+/* -----------------------------
+   4. Buttons
+   ----------------------------- */
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: var(--primary-dark);
+}
+
+.btn-gold:hover {
+    background: #e2bd70;
+}
+
+
+/* -----------------------------
+   5. Shared Sections
+   ----------------------------- */
+
+.section {
+    padding: 45px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+
+/* -----------------------------
+   6. Supply Chain Overview
+   ----------------------------- */
+
+.supply-chain {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.chain-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 25px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.chain-step {
+    position: relative;
+    text-align: center;
+    padding: 10px;
+}
+
+.step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 14px;
+    background: #e8f0e9;
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Arrow between each supply-chain step */
+
+.chain-step:not(:last-child)::after {
+    content: "›";
+    position: absolute;
+    right: -17px;
+    top: 15px;
+    color: var(--gold);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.chain-step h3 {
+    font-size: 16px;
+    color: var(--primary);
+    margin-bottom: 6px;
+}
+
+.chain-step p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* -----------------------------
+   7. Stakeholder Portal Cards
+   ----------------------------- */
+
+#portals {
+    background: #eef4ef;
+    scroll-margin-top: 100px;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.portal-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+}
+
+.role-label {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #896a2e;
+}
+
+.portal-card h3 {
+    font-size: 20px;
+    color: var(--primary);
+    margin: 12px 0;
+}
+
+.portal-card p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.portal-link {
+    display: block;
+    margin-top: auto;
+    padding: 10px;
+    background: #e5eee5;
+    color: var(--primary);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.portal-link:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* -----------------------------
+   8. Consumer Banner
+   ----------------------------- */
+
+.consumer-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--primary);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.consumer-banner .eyebrow {
+    color: var(--gold);
+}
+
+.consumer-banner h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.consumer-banner p:not(.eyebrow) {
+    color: #dce8df;
+}
+
+.consumer-banner .btn {
+    flex-shrink: 0;
+}
+
+
+/* -----------------------------
+   9. Responsive Design
+   ----------------------------- */
+
+@media (max-width: 1000px) {
+
+    .brand-tagline {
+        display: none;
+    }
+
+    .portal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .nav-content {
+        flex-direction: column;
+    }
+
+    nav {
+        margin-left: 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-height: 280px;
+    }
+
+    .chain-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chain-step:not(:last-child)::after {
+        display: none;
+    }
+
+    .consumer-banner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .portal-grid,
+    .chain-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 35px 0;
+    }
+
+}
+
+/* -----------------------------
+   10. Stakeholder Dashboards
+   ----------------------------- */
+
+.dashboard {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h1 {
+    font-size: 36px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.dashboard-heading p:not(.eyebrow) {
+    color: var(--muted);
+}
+
+
+/* Wallet Panel */
+
+.wallet-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.wallet-panel h3 {
+    color: var(--primary);
+    font-size: 16px;
+}
+
+.wallet-panel p {
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.status-label {
+    background: #eeeeee;
+    color: #666666;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+
+/* Dashboard Cards */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.dashboard-card h2 {
+    color: var(--primary);
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+
+/* Forms */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.form-note {
+    background: #f4edda;
+    color: #896a2e;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.transaction-message {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Batch Table */
+
+.batch-section {
+    margin-top: 24px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.batch-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 14px;
+}
+
+.batch-table th,
+.batch-table td {
+    padding: 14px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.batch-table th {
+    background: #eef4ef;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.batch-table .empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+/* Responsive Dashboard */
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 28px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .wallet-panel {
+        flex-wrap: wrap;
+    }
+}
+
+/* -----------------------------
+   11. Consumer Verification
+   ----------------------------- */
+.search-row {
+    display: flex;
+    gap: 12px;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-row .btn {
+    flex-shrink: 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.info-item {
+    padding: 15px;
+    background: #f8f9f4;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.info-item h3 {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.info-item p {
+    font-size: 15px;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.verification-note {
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
