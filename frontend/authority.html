@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halal Authority Portal | BlockBites</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <img src="assets/logo.jpeg" alt="">
+                </div>
+                <span>Block<span class="gold-text">Bites</span></span>
+            </a>
+
+            <span class="brand-tagline">
+                Halal Supply Chain Tracking dApp
+            </span>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#portals" class="active">Portals</a>
+                <button type="button" id="connect-wallet"
+                        class="btn btn-primary">
+                    Connect Wallet
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container dashboard">
+
+        <div class="dashboard-heading">
+            <p class="eyebrow">02 / Certification</p>
+            <h1>Halal Authority Portal</h1>
+            <p>Review registered batches and record halal certification.</p>
+            <p>JAKIM — Simulated Certification Authority</p>
+        </div>
+
+        <!-- Wallet Information -->
+        <div class="wallet-panel">
+            <div>
+                <h3>Wallet Status</h3>
+                <p id="wallet-address">Not connected</p>
+            </div>
+
+            <span id="wallet-status" class="status-label">
+                Disconnected
+            </span>
+        </div>
+
+        <!-- Certification Form -->
+        <section class="dashboard-card">
+
+            <h2>Certify Batch</h2>
+
+            <p class="card-description">
+                Record the halal certification reference for a registered batch.
+            </p>
+
+            <form id="certify-batch-form">
+
+                <div class="form-group">
+                    <label for="batch-id">Batch ID</label>
+                    <input type="text" id="batch-id"
+                           placeholder="e.g. BB_2026_001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="cert-reference">
+                        Halal Certification Reference
+                    </label>
+                    <input type="text" id="cert-reference"
+                           placeholder="e.g. JAKIM_BB2026_001" required>
+                </div>
+
+                <p class="form-note">
+                    Certification must be based on prior halal verification.
+                    This portal is for educational simulation only.
+                </p>
+
+                <button type="submit" class="btn btn-primary">
+                    Certify Batch
+                </button>
+
+                <p id="certify-message"
+                   class="transaction-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Registered Batches -->
+        <section class="dashboard-card batch-section">
+
+            <div class="card-heading">
+                <h2>Registered Batches</h2>
+                <button type="button" id="refresh-batches"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Halal Status</th>
+                            <th>Supply Chain Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batch-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Connect your wallet to view registered batches.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retailer Portal | BlockBites</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <img src="assets/logo.jpeg" alt="">
+                </div>
+                <span>Block<span class="gold-text">Bites</span></span>
+            </a>
+
+            <span class="brand-tagline">
+                Halal Supply Chain Tracking dApp
+            </span>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#portals" class="active">Portals</a>
+                <button type="button" id="connect-wallet"
+                        class="btn btn-primary">
+                    Connect Wallet
+                </button>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container dashboard">
+
+        <div class="dashboard-heading">
+            <p class="eyebrow">04 / Retail</p>
+            <h1>Retailer Portal</h1>
+            <p>Confirm the arrival of snack batches at their retail destination.</p>
+        </div>
+
+        <!-- Wallet Information -->
+        <div class="wallet-panel">
+            <div>
+                <h3>Wallet Status</h3>
+                <p id="wallet-address">Not connected</p>
+            </div>
+
+            <span id="wallet-status" class="status-label">
+                Disconnected
+            </span>
+        </div>
+
+        <!-- Confirm Arrival -->
+        <section class="dashboard-card">
+
+            <h2>Confirm Batch Arrival</h2>
+
+            <p class="card-description">
+                Update the supply-chain status to At Retailer.
+            </p>
+
+            <form id="arrival-form">
+
+                <div class="form-group">
+                    <label for="batch-id">Batch ID</label>
+                    <input type="text" id="batch-id"
+                           placeholder="Enter batch ID" required>
+                </div>
+
+                <p class="form-note">
+                    Only confirm arrival after receiving the batch.
+                    The batch must be under your custody.
+                </p>
+
+                <button type="submit" class="btn btn-primary">
+                    Confirm Arrival
+                </button>
+
+                <p id="arrival-message"
+                   class="transaction-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Received Batches -->
+        <section class="dashboard-card batch-section">
+
+            <div class="card-heading">
+                <h2>My Batches</h2>
+                <button type="button" id="refresh-batches"
+                        class="btn btn-outline">
+                    Refresh
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th>Batch ID</th>
+                            <th>Product Name</th>
+                            <th>Quantity</th>
+                            <th>Halal Status</th>
+                            <th>Supply Chain Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="batch-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Connect your wallet to view your batches.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ui.js"></script>
+
+</body>
+</html>

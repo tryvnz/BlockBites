@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Verification | BlockBites</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="index.html" class="brand">
+                <div class="brand-symbol">
+                    <img src="assets/logo.jpeg" alt="">
+                </div>
+                <span>Block<span class="gold-text">Bites</span></span>
+            </a>
+
+            <span class="brand-tagline">
+                Halal Supply Chain Tracking dApp
+            </span>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="index.html#portals">Portals</a>
+                <a href="consumer.html" class="nav-verify">
+                    Verify Batch
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container dashboard">
+
+        <!-- Page Heading -->
+        <div class="dashboard-heading">
+
+            <p class="eyebrow">05 / Public Verification</p>
+
+            <h1>Verify Your Snack</h1>
+
+            <p>
+                Check recorded halal certification and trace
+                your snack's supply-chain journey.
+            </p>
+
+        </div>
+
+        <!-- Batch Search -->
+        <section class="dashboard-card">
+
+            <h2>Search Batch</h2>
+
+            <p class="card-description">
+                Enter a batch ID to retrieve its blockchain records.
+            </p>
+
+            <form id="verify-batch-form">
+
+                <div class="form-group">
+
+                    <label for="batch-id">Batch ID</label>
+
+                    <div class="search-row">
+
+                        <input type="text"
+                               id="batch-id"
+                               placeholder="e.g. BB_2026_001"
+                               required>
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Verify Batch
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="hero-note">
+                    No wallet connection required.
+                </p>
+
+                <p id="verify-message"
+                   class="transaction-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Batch Information -->
+        <section class="dashboard-card batch-section"
+                 id="batch-result">
+
+            <h2>Batch Information</h2>
+
+            <p class="card-description">
+                Details retrieved from the blockchain.
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <h3>Batch ID</h3>
+                    <p id="result-batch-id">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Product Name</h3>
+                    <p id="result-product-name">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Quantity</h3>
+                    <p id="result-quantity">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Halal Status</h3>
+                    <p id="result-halal-status">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Certification Reference</h3>
+                    <p id="result-cert-reference">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Supply Chain Status</h3>
+                    <p id="result-status">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Batch Details</h3>
+                    <p id="result-batch-details">—</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Current Owner</h3>
+                    <p id="result-owner">—</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Supply Chain History -->
+        <section class="dashboard-card batch-section">
+
+            <h2>Supply Chain History</h2>
+
+            <p class="card-description">
+                View the recorded activities of the selected batch.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="batch-table">
+
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Actor</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                            <th>Date &amp; Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="history-list">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                Search a batch to view its history.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/ui.js"></script>
+
+</body>
+</html>
