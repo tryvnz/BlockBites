@@ -1,0 +1,7 @@
+{
+  "_comment": "Public MetaMask addresses only (never private keys). One different account per role. Fill in before running scripts/setup-roles.js on Sepolia.",
+  "producer": "0x229572047739934E8E24Bdc85C3E3067406e1BDe",
+  "halalAuthority": "0x765cDF0914c82777079D4163c80852D595E6b50A",
+  "distributor": "0xB1340C8489695177bdABD4dA03085784DFC5A969",
+  "retailer": "0x8c4A3C640e38EbF49BDC964D59C6A29238013bd1"
+}

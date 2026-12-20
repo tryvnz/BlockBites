@@ -1,0 +1,22 @@
+{
+  "name": "blockbites-halal-supply-chain",
+  "version": "1.0.0",
+  "description": "Team BlockBites - Halal Supply Chain Tracking dApp (Hardhat project)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "roles:local": "hardhat run scripts/setup-roles.js --network localhost",
+    "demo:local": "hardhat run scripts/demo-flow.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "roles:sepolia": "hardhat run scripts/setup-roles.js --network sepolia"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.30.0"
+  },
+  "private": true
+}

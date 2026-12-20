@@ -779,3 +779,82 @@ nav a.nav-verify:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* -----------------------------
+   12. Web3 States (added by Member 2 for js/app.js)
+   ----------------------------- */
+
+.status-label.is-connected {
+    background: #e3f1e6;
+    color: var(--primary);
+}
+
+.status-label.is-warning {
+    background: #f4edda;
+    color: #896a2e;
+}
+
+.status-label.is-error {
+    background: #fbe4e1;
+    color: #a33a2b;
+}
+
+.role-hint {
+    color: #896a2e;
+    font-size: 13px;
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.transaction-message.is-success {
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.transaction-message.is-warning {
+    color: #896a2e;
+    font-weight: bold;
+}
+
+.transaction-message.is-error {
+    color: #a33a2b;
+    font-weight: bold;
+}
+
+.transaction-message a,
+.info-item a,
+.batch-table a,
+.wallet-panel a {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.badge-halal {
+    background: #e3f1e6;
+    color: var(--primary);
+}
+
+.badge-pending {
+    background: #f4edda;
+    color: #896a2e;
+}
+
+.batch-table tbody tr.clickable {
+    cursor: pointer;
+}
+
+.batch-table tbody tr.clickable:hover {
+    background: #f4f8f4;
+}
