@@ -330,7 +330,36 @@ const RESULT_FIELDS = ["result-batch-id", "result-product-name", "result-quantit
   "result-cert-reference", "result-status", "result-batch-details", "result-owner"];
 
 function clearResult() {
-  RESULT_FIELDS.forEach((id) => { $(id).textContent = "—"; });
+  RESULT_FIELDS.forEach((id) => {
+    $(id).textContent = "—";
+  });
+
+  $("qr-section").hidden = true;
+  $("batch-qrcode").replaceChildren();
+  $("qr-link").removeAttribute("href");
+}
+
+function generateBatchQR(batchId) {
+  const container = $("batch-qrcode");
+  const url = new URL("consumer.html", window.location.href);
+
+  url.searchParams.set("batch", batchId);
+
+  container.replaceChildren();
+  $("qr-link").href = url.href;
+
+  try {
+    new window.QRCode(container, {
+      text: url.href,
+      width: 120,
+      height: 120
+    });
+
+    $("qr-section").hidden = false;
+  } catch (error) {
+    console.error("QR generation failed:", error);
+    $("qr-section").hidden = true;
+  }
 }
 
 async function verify(batchId) {
@@ -366,6 +395,7 @@ async function verify(batchId) {
     $("result-status").textContent = b.statusName;
     $("result-batch-details").textContent = b.batchDetails || "—";
     $("result-owner").replaceChildren(addressNode(b.currentOwner, roleOf[b.currentOwner]));
+    generateBatchQR(b.batchId);
 
     history.replaceChildren(...steps.map((h) => el("tr", {},
       el("td", { text: h.action }),
