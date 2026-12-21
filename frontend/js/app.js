@@ -333,32 +333,62 @@ function clearResult() {
   RESULT_FIELDS.forEach((id) => {
     $(id).textContent = "—";
   });
-
-  $("qr-section").hidden = true;
-  $("batch-qrcode").replaceChildren();
-  $("qr-link").removeAttribute("href");
 }
 
-function generateBatchQR(batchId) {
+async function generateBatchQR() {
+  const batchId = val("qr-batch-id");
   const container = $("batch-qrcode");
-  const url = new URL("consumer.html", window.location.href);
+  const message = $("qr-message");
+  const button = $("generate-qr");
 
-  url.searchParams.set("batch", batchId);
-
+  $("qr-section").hidden = true;
   container.replaceChildren();
-  $("qr-link").href = url.href;
+  $("download-qr").removeAttribute("href");
+
+  if (!batchId) {
+    setMessage(message, "error", "Please enter a batch ID.");
+    return;
+  }
+
+  button.disabled = true;
+  setMessage(message, null, "Checking batch...");
 
   try {
+    const batch = await BB.getBatch(batchId);
+
+    if (!batch) {
+      setMessage(message, "error", "Batch not found.");
+      return;
+    }
+
+    const url = new URL(
+      "https://tryvnz.github.io/BlockBites/consumer.html"
+    );
+
+    url.searchParams.set("batch", batch.batchId);
+
     new window.QRCode(container, {
       text: url.href,
-      width: 120,
-      height: 120
+      width: 256,
+      height: 256
     });
 
+    $("qr-link").href = url.href;
+
+    const canvas = container.querySelector("canvas");
+
+    $("download-qr").href = canvas.toDataURL("image/png");
+    $("download-qr").download = batch.batchId + "-QR.png";
+
     $("qr-section").hidden = false;
+
+    setMessage(message, "success", "QR code generated successfully.");
+
   } catch (error) {
-    console.error("QR generation failed:", error);
     $("qr-section").hidden = true;
+    setMessage(message, "error", BB.friendlyError(error));
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -395,7 +425,6 @@ async function verify(batchId) {
     $("result-status").textContent = b.statusName;
     $("result-batch-details").textContent = b.batchDetails || "—";
     $("result-owner").replaceChildren(addressNode(b.currentOwner, roleOf[b.currentOwner]));
-    generateBatchQR(b.batchId);
 
     history.replaceChildren(...steps.map((h) => el("tr", {},
       el("td", { text: h.action }),
@@ -436,6 +465,11 @@ async function start() {
   // Portal pages
   setFormsEnabled(false);
   wireForms();
+
+  if (pageName === "producer") {
+    $("generate-qr").addEventListener("click", generateBatchQR);
+  }
+
   connectBtn.addEventListener("click", async () => {
     if (connectBtn.textContent.startsWith("Install")) return;
     await connect();

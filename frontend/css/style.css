@@ -863,36 +863,45 @@ nav a.nav-verify:hover {
    13. QR Code Verification
    ----------------------------- */
 
+/* -----------------------------
+   13. QR Code Verification
+   ----------------------------- */
+
 .verification-layout {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 15px;
 }
 
-.verification-layout form {
+.verification-layout > .form-group {
     flex: 1;
     min-width: 0;
 }
 
-#qr-section {
-    flex-shrink: 0;
+#qr-section:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    padding-left: 30px;
-    border-left: 1px solid var(--border);
+    flex-shrink: 0;
+    gap: 10px;
 }
 
 #batch-qrcode {
-    display: inline-block;
-    padding: 10px;
+    padding: 12px;
     background: white;
     border: 1px solid var(--border);
     border-radius: 8px;
 }
 
-#qr-section h3 {
-    font-size: 14px;
-    margin: 8px 0 4px;
-    color: var(--primary);
+#batch-qrcode canvas,
+#batch-qrcode img {
+    width: 120px;
+    height: auto;
+}
+
+#qr-section p {
+    margin: 0;
 }
 
 #qr-link {
@@ -901,19 +910,30 @@ nav a.nav-verify:hover {
     text-decoration: underline;
 }
 
-/* Responsive QR Verification */
+#download-qr {
+    margin-top: 0;
+    font-size: 12px;
+}
+
+/* Producer Portal Layout */
+
+.producer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.producer-actions .search-row {
+    flex-direction: column;
+}
+
+/* Responsive Layout */
 
 @media (max-width: 768px) {
 
     .verification-layout {
         flex-direction: column;
         align-items: stretch;
-    }
-
-    #qr-section {
-        border-left: none;
-        border-top: 1px solid var(--border);
-        padding-left: 0;
-        padding-top: 20px;
     }
 }
