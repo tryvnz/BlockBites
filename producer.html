@@ -70,115 +70,176 @@
         </div>
 
         <!-- Producer Forms -->
-        <div class="dashboard-grid">
+<div class="dashboard-grid">
 
-            <!-- Create Batch -->
-            <section class="dashboard-card">
+    <!-- Create Batch -->
+    <section class="dashboard-card">
 
-                <h2>Create Batch</h2>
+        <h2>Create Batch</h2>
+        <p class="card-description">
+            Register a new snack batch.
+        </p>
 
-                <p class="card-description">
-                    Register a new snack batch.
-                </p>
+        <form id="create-batch-form">
 
-                <form id="create-batch-form">
+            <div class="form-group">
+                <label for="batch-id">Batch ID</label>
+                <input type="text"
+                       id="batch-id"
+                       placeholder="e.g. BB_2026_001"
+                       required>
+            </div>
 
-                    <div class="form-group">
-                        <label for="batch-id">Batch ID</label>
+            <div class="form-group">
+                <label for="product-name">Product Name</label>
+                <input type="text"
+                       id="product-name"
+                       placeholder="e.g. Halal Spiced Potato Chips"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="batch-details">Batch Details</label>
+                <textarea id="batch-details"
+                          rows="4"
+                          placeholder="Enter production details"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number"
+                       id="quantity"
+                       min="1"
+                       step="1"
+                       placeholder="e.g. 1000"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">
+                Create Batch
+            </button>
+
+            <p id="create-message"
+               class="transaction-message"
+               role="status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- Right Column -->
+    <div class="producer-actions">
+
+        <!-- Generate Batch QR Code -->
+        <section class="dashboard-card">
+
+            <h2>Generate Batch QR Code</h2>
+
+            <p class="card-description">
+                Generate a QR code for product packaging.
+            </p>
+
+            <div class="verification-layout">
+
+                <div class="form-group" style="flex: 1;">
+
+                    <label for="qr-batch-id">Batch ID</label>
+
+                    <div class="search-row">
+
                         <input type="text"
-                               id="batch-id"
-                               placeholder="e.g. BB_2026_001"
-                               required>
+                               id="qr-batch-id"
+                               placeholder="e.g. BB_2026_001">
+
+                        <button type="button"
+                                id="generate-qr"
+                                class="btn btn-primary">
+                            Generate QR
+                        </button>
+
                     </div>
 
-                    <div class="form-group">
-                        <label for="product-name">Product Name</label>
-                        <input type="text"
-                               id="product-name"
-                               placeholder="e.g. Halal Spiced Potato Chips"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="batch-details">Batch Details</label>
-                        <textarea id="batch-details"
-                                  rows="4"
-                                  placeholder="Enter production details"
-                                  required></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="quantity">Quantity</label>
-                        <input type="number"
-                               id="quantity"
-                               min="1"
-                               step="1"
-                               placeholder="e.g. 1000"
-                               required>
-                    </div>
-
-                    <button type="submit"
-                            class="btn btn-primary full-width">
-                        Create Batch
-                    </button>
-
-                    <p id="create-message"
+                    <p id="qr-message"
                        class="transaction-message"
                        role="status"></p>
 
-                </form>
+                </div>
 
-            </section>
+                <div id="qr-section" hidden>
 
-            <!-- Transfer Batch -->
-            <section class="dashboard-card">
+                    <div id="batch-qrcode"></div>
 
-                <h2>Transfer to Distributor</h2>
-
-                <p class="card-description">
-                    Transfer custody of a certified batch.
-                </p>
-
-                <form id="transfer-batch-form">
-
-                    <div class="form-group">
-                        <label for="transfer-batch-id">Batch ID</label>
-                        <input type="text"
-                               id="transfer-batch-id"
-                               placeholder="Enter batch ID"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="distributor-address">
-                            Distributor Wallet Address
-                        </label>
-
-                        <input type="text"
-                               id="distributor-address"
-                               placeholder="0x..."
-                               required>
-                    </div>
-
-                    <p class="form-note">
-                        Only certified batches can be transferred.
+                    <p>
+                        <a id="qr-link"
+                           href="#"
+                           target="_blank"
+                           rel="noopener">
+                            Open verification link
+                        </a>
                     </p>
 
-                    <button type="submit"
-                            class="btn btn-primary full-width">
-                        Transfer Batch
-                    </button>
+                    <a id="download-qr"
+                       class="btn btn-outline"
+                       download>
+                        Download QR
+                    </a>
 
-                    <p id="transfer-message"
-                       class="transaction-message"
-                       role="status"></p>
+                </div>
 
-                </form>
+            </div>
 
-            </section>
+        </section>
 
-        </div>
+        <!-- Transfer Batch -->
+        <section class="dashboard-card">
 
+            <h2>Transfer to Distributor</h2>
+
+            <p class="card-description">
+                Transfer custody of a certified batch.
+            </p>
+
+            <form id="transfer-batch-form">
+
+                <div class="form-group">
+                    <label for="transfer-batch-id">Batch ID</label>
+                    <input type="text"
+                           id="transfer-batch-id"
+                           placeholder="Enter batch ID"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="distributor-address">
+                        Distributor Wallet Address
+                    </label>
+                    <input type="text"
+                           id="distributor-address"
+                           placeholder="0x..."
+                           required>
+                </div>
+
+                <p class="form-note">
+                    Only certified batches can be transferred.
+                </p>
+
+                <button type="submit"
+                        class="btn btn-primary full-width">
+                    Transfer Batch
+                </button>
+
+                <p id="transfer-message"
+                   class="transaction-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</div>
         <!-- Registered Batches -->
         <section class="dashboard-card batch-section">
 
@@ -225,6 +286,7 @@
     </main>
 
     <script src="js/ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script type="module" src="js/app.js"></script>
 
 </body>
